@@ -26,7 +26,17 @@ if not exist "node_modules" (
 )
 
 echo.
-echo [2/2] 正在生成 Windows 安装包...
+echo [2/3] 正在生成 X 图标...
+call npm run make-icon
+if errorlevel 1 (
+  echo.
+  echo 图标生成失败。
+  pause
+  exit /b 1
+)
+
+echo.
+echo [3/3] 正在生成 Windows 安装包...
 call npm run build
 if errorlevel 1 (
   echo.

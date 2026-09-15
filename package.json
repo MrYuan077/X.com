@@ -8,6 +8,7 @@
   "private": true,
   "scripts": {
     "start": "electron .",
+    "make-icon": "electron scripts/make-icon.js",
     "build": "electron-builder --win nsis",
     "portable": "electron-builder --win portable"
   },
@@ -21,7 +22,8 @@
     "asar": true,
     "files": [
       "main.js",
-      "package.json"
+      "package.json",
+      "assets/icon.ico"
     ],
     "directories": {
       "output": "dist"
@@ -35,14 +37,17 @@
           ]
         }
       ],
-      "artifactName": "X-Desktop-Setup-${version}.${ext}"
+      "artifactName": "X-Desktop-Setup-${version}.${ext}",
+      "icon": "assets/icon.ico"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "X Desktop"
+      "shortcutName": "X Desktop",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico"
     }
   }
 }

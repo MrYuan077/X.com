@@ -1,7 +1,9 @@
 const { app, BrowserWindow, shell } = require('electron');
+const path = require('path');
 
 const HOME_URL = 'https://x.com/home';
 const PARTITION = 'persist:x-desktop-local';
+const ICON_PATH = path.join(__dirname, 'assets', 'icon.ico');
 
 let mainWindow = null;
 
@@ -42,6 +44,7 @@ function createWindow() {
     autoHideMenuBar: true,
     backgroundColor: '#000000',
     title: 'X Desktop',
+    icon: ICON_PATH,
     webPreferences: {
       partition: PARTITION,
       contextIsolation: true,
@@ -71,6 +74,7 @@ function createWindow() {
           height: 720,
           parent: mainWindow,
           autoHideMenuBar: true,
+          icon: ICON_PATH,
           webPreferences: {
             partition: PARTITION,
             contextIsolation: true,
@@ -130,6 +134,7 @@ function createWindow() {
 }
 
 app.setName('X Desktop');
+app.setAppUserModelId('com.local.xdesktop');
 
 app.whenReady().then(() => {
   createWindow();
