@@ -20,14 +20,45 @@ window.renderIcon = (size) => {
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, size, size);
+
+  // 留出适当透明边距，使图标在 Windows 任务栏/桌面上与系统图标视觉大小一致
+  const margin = size * 0.06;
+  const boxSize = size - margin * 2;
+  const radius = boxSize * 0.22;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(margin, margin, boxSize, boxSize, radius);
   ctx.fillStyle = '#000000';
-  ctx.fillRect(0, 0, size, size);
+  ctx.fill();
+
+  // 在较大尺寸下添加极细微描边，确保深色任务栏/壁纸上也能看清圆角轮廓
+  if (size >= 24) {
+    const strokeWidth = Math.max(1, size * 0.014);
+    ctx.beginPath();
+    ctx.roundRect(
+      margin + strokeWidth / 2,
+      margin + strokeWidth / 2,
+      boxSize - strokeWidth,
+      boxSize - strokeWidth,
+      Math.max(0, radius - strokeWidth / 2)
+    );
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+    ctx.lineWidth = strokeWidth;
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  ctx.save();
   ctx.fillStyle = '#ffffff';
-  const pad = size * 0.2;
-  const inner = size - pad * 2;
-  ctx.translate(pad, pad);
+  const innerPad = boxSize * 0.21;
+  const inner = boxSize - innerPad * 2;
+  ctx.translate(margin + innerPad, margin + innerPad);
   ctx.scale(inner / 24, inner / 24);
   ctx.fill(new Path2D(LOGO));
+  ctx.restore();
+
   return canvas.toDataURL('image/png');
 };
 </script>
